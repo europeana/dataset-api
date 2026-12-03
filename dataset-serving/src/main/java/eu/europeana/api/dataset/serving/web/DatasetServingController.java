@@ -7,6 +7,7 @@ import eu.europeana.api.dataset.serving.config.DatasetServingConfig;
 import eu.europeana.api.dataset.serving.exception.FileServingException;
 import eu.europeana.api.dataset.serving.model.FileInfo;
 import eu.europeana.api.dataset.serving.service.FileService;
+import eu.europeana.api.dataset.serving.utils.FileUtils;
 import eu.europeana.api.dataset.serving.utils.ReprDigestUtil;
 import jakarta.servlet.http.HttpServletRequest;
 import java.io.IOException;
@@ -87,12 +88,10 @@ public class DatasetServingController {
         HttpServletRequest request) throws IOException, ApplicationAuthenticationException, FileServingException {
         authService.authorizeReadAccess(request);
 
-        // get the path from the request
-        String requestPath = request.getRequestURI().substring(request.getContextPath().length());
-        String path = requestPath.substring(1);
-        LOG.info("Fetching file - {}", path);
+        String filePath = FileUtils.getFilePathFromRequest(request);
+        LOG.info("Fetching file - {}", filePath);
 
-        Optional<FileInfo> fileInfo = fileService.getFile(path);
+        Optional<FileInfo> fileInfo = fileService.getFile(filePath);
         if (fileInfo.isEmpty()) {
             return ResponseEntity.notFound().build();
         }

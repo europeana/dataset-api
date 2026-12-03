@@ -16,6 +16,7 @@ import java.util.stream.Stream;
 import eu.europeana.api.dataset.serving.exception.FileServingException;
 import eu.europeana.api.dataset.serving.model.FileInfo;
 import eu.europeana.api.dataset.serving.service.FileService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.http.HttpStatus;
@@ -45,6 +46,31 @@ public class FileUtils {
     private static final Map<String, String> EXTENSION_TO_TYPE = Map.of(
         "zip", "application/zip"
     );
+
+    /**
+     * Extracts the request URI from the specified servlet request, normalizes it as a file path,
+     * converts path separators to forward slashes, and removes any leading slash.
+     *
+     * @param request the servlet request containing the URI to convert to a relative file path
+     * @return the normalized relative file path derived from the request URI
+     * @throws IllegalArgumentException if the normalized path attempts to traverse above the root
+     */
+    public static String getFilePathFromRequest(HttpServletRequest request) {
+        String requestPath = request.getRequestURI();
+
+        String path = Path.of(requestPath)
+                .normalize()
+                .toString()
+                .replace('\\', '/');
+
+        //remove the leading slash before validating it.
+        path = path.startsWith("/") ? path.substring(1) : path;
+
+        if (path.equals("..") || path.startsWith("../")) {
+            throw new IllegalArgumentException("Invalid file path");
+        }
+        return path;
+    }
 
     /**
      * Creates file metadata for the specified regular file relative to the given root path.
