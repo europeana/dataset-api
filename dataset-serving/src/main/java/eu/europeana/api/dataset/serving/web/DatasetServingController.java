@@ -23,6 +23,7 @@ import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
@@ -86,7 +87,7 @@ public class DatasetServingController {
     public ResponseEntity<Resource> getFileResource(
         @PathVariable("datasetId") String datasetID, // comes with the file extension, example xpto.zip
         HttpServletRequest request) throws IOException, ApplicationAuthenticationException, FileServingException {
-        authService.authorizeReadAccess(request);
+        Authentication auth = authService.authorizeReadAccess(request);
 
         String filePath = FileUtils.getFilePathFromRequest(request);
         LOG.info("Fetching file - {}", filePath);

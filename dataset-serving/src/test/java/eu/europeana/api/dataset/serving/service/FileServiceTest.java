@@ -12,11 +12,15 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.attribute.FileTime;
 import java.text.SimpleDateFormat;
+import java.time.Instant;
 import java.util.Collection;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 import static eu.europeana.api.dataset.serving.utils.DatasetServingVocab.DATE_FORMAT;
 import static org.junit.jupiter.api.Assertions.*;
@@ -27,7 +31,7 @@ public class FileServiceTest {
     private static ObjectMapper mapper;
 
     @BeforeAll
-    static void setup() throws URISyntaxException {
+    static void setup() throws URISyntaxException, IOException {
         Path localRootStorage = Path.of(FileServiceTest.class.getClassLoader().getResource("").toURI());
         assertNotNull(localRootStorage, "local storage path not found");
 
@@ -39,6 +43,20 @@ public class FileServiceTest {
         mapper.setDateFormat(new SimpleDateFormat(DATE_FORMAT));
         mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
         mapper.registerModule(new Jdk8Module());
+
+        // set fixed time on test folder
+        Path folder = Path.of(FileServiceTest.class.getClassLoader().getResource("metadata").toURI());
+        FileTime fixedTime = FileTime.from(Instant.parse("2026-01-01T00:00:00Z"));
+
+        try (Stream<Path> paths = Files.walk(folder)) {
+            paths.forEach(path -> {
+                try {
+                    Files.setLastModifiedTime(path, fixedTime);
+                } catch (IOException e) {
+                    System.err.println("Error setting last modified time: " + e.getMessage());
+                }
+            });
+        }
     }
 
     @Test

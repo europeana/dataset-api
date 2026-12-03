@@ -86,7 +86,6 @@ public class FileUtils {
         Path relative = root.relativize(file);
         return new FileInfo(
             relative,
-            //Path.of("/" + relative.toString().replace("\\", "/")),
             attrs.size(),
             getPackageType(relative),
             getMediaType(relative),
