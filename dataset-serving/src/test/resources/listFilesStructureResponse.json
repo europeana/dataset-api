@@ -2,7 +2,7 @@
   "metadata" : {
     "TTL" : {
       "test_123.zip" : {
-        "fileUrl" : "metadata/TTL/test_123.zip",
+        "fileUrl" : "/metadata/TTL/test_123.zip",
         "fileSize" : 0,
         "packageFormat" : "application/zip",
         "mediaType" : "text/turtle",
@@ -12,7 +12,7 @@
     },
     "XML" : {
       "test_123.zip" : {
-        "fileUrl" : "metadata/XML/test_123.zip",
+        "fileUrl" : "/metadata/XML/test_123.zip",
         "fileSize" : 0,
         "packageFormat" : "application/zip",
         "mediaType" : "application/rdf+xml",
