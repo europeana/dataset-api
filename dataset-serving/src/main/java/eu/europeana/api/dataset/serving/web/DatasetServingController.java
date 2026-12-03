@@ -79,9 +79,9 @@ public class DatasetServingController {
 
     @GetMapping({"/metadata/TTL/{datasetId}",
             "/metadata/XML/{datasetId}",
-            "/newspaper/fulltext/edm/{datasetId}",
-            "/newspaper/fulltext/alto/{datasetId}",
-            "/newspaper/metadata/{datasetId}"})
+            "/newspapers/fulltext/edm/{datasetId}",
+            "/newspapers/fulltext/alto/{datasetId}",
+            "/newspapers/metadata/{datasetId}"})
     public ResponseEntity<Resource> getFileResource(
         @PathVariable("datasetId") String datasetID, // comes with the file extension, example xpto.zip
         HttpServletRequest request) throws IOException, ApplicationAuthenticationException, FileServingException {
