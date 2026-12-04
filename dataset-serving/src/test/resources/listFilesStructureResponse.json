@@ -1,0 +1,24 @@
+{
+  "metadata" : {
+    "TTL" : {
+      "test_123.zip" : {
+        "fileUrl" : "/metadata/TTL/test_123.zip",
+        "fileSize" : 0,
+        "packageFormat" : "application/zip",
+        "mediaType" : "text/turtle",
+        "lastModified" : "2026-01-01T00:00:00Z",
+        "md5" : "f07d6c4b132695469e5457e2c1808430"
+      }
+    },
+    "XML" : {
+      "test_123.zip" : {
+        "fileUrl" : "/metadata/XML/test_123.zip",
+        "fileSize" : 0,
+        "packageFormat" : "application/zip",
+        "mediaType" : "application/rdf+xml",
+        "lastModified" : "2026-01-01T00:00:00Z",
+        "md5" : "f07d6c4b132695469e5457e2c1808430"
+      }
+    }
+  }
+}

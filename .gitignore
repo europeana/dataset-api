@@ -1,6 +1,9 @@
 *.generation.properties
 *.generation.user.properties
 
+*.serving.user.properties
+
+
 
 loader/logs
 logs
