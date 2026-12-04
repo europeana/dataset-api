@@ -10,7 +10,6 @@ import eu.europeana.api.dataset.serving.service.FileService;
 import eu.europeana.api.dataset.serving.utils.FileUtils;
 import eu.europeana.api.dataset.serving.utils.ReprDigestUtil;
 import jakarta.servlet.http.HttpServletRequest;
-import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Optional;
 import org.apache.logging.log4j.LogManager;
@@ -85,7 +84,7 @@ public class DatasetServingController {
             "/newspapers/metadata/{datasetId}"})
     public ResponseEntity<Resource> getFileResource(
         @PathVariable("datasetId") String datasetID, // comes with the file extension, example xpto.zip
-        HttpServletRequest request) throws IOException, ApplicationAuthenticationException, FileServingException {
+        HttpServletRequest request) throws ApplicationAuthenticationException, FileServingException {
         authService.authorizeProjectKeyAccess(request);
 
         String filePath = FileUtils.getFilePathFromRequest(request);

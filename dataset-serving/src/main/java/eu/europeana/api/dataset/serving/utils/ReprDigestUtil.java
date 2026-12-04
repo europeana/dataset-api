@@ -1,5 +1,8 @@
 package eu.europeana.api.dataset.serving.utils;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -25,7 +28,9 @@ import java.util.stream.Stream;
  */
 public class ReprDigestUtil {
 
-    public static String createReprDigest(Path sourceFile) throws IOException {
+    private static final Logger LOG = LogManager.getLogger(ReprDigestUtil.class);
+
+    public static String createReprDigest(Path sourceFile) {
         String fileName = sourceFile.getFileName().toString();
         Path directory = sourceFile.getParent();
 
@@ -47,8 +52,9 @@ public class ReprDigestUtil {
 
                 digests.add(algorithm + "=:" + base64Digest + ":");
             }
+        } catch (IOException e) {
+            LOG.error("Error creating repr-digest for file: {}", sourceFile, e);
         }
-
         return digests.isEmpty() ? null : String.join(", ", digests);
     }
 }
