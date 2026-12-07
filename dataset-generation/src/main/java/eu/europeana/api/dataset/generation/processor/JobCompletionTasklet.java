@@ -154,7 +154,7 @@ public class JobCompletionTasklet extends TaskletSupport implements Tasklet {
     public  void deleteTmpFiles() throws IOException {
         LOG.info("Starting deletion of unwanted temporary files .. ");
         for (var entry : formats.entrySet()) {
-            Path folder = Paths.get(settings.getDatasetsFolder() + getFolderName(entry.getKey()));
+            Path folder = Paths.get(settings.getDatasetWorkingDirectory() + getFolderName(entry.getKey()));
 
             if (!Files.exists(folder) || !Files.isDirectory(folder)) {
                 LOG.error("Folder {} does not exist or is not a directory", folder);

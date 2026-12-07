@@ -163,6 +163,17 @@ public class ScheduleDatasetService {
         return repository.findByHasBeenProcessedFalse();
     }
 
+    /**
+     * Checks if the given dataset has been successfully harvested by verifying
+     * the `hasBeenProcessed` status of the {@link ScheduledDataset}.
+     *
+     * @param dataset the {@link ScheduledDataset} to check for successful harvest status.
+     * @return {@code true} if the dataset has been successfully harvested and marked as processed,
+     *         {@code false} otherwise.
+     */
+    public boolean isDatasetHarvestedSuccessfully(ScheduledDataset dataset) {
+        return dataset.getHasBeenProcessed();
+    }
 
     /**
      * Retrieves the total count of scheduled datasets from the repository.

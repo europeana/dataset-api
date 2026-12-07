@@ -6,6 +6,7 @@ import eu.europeana.api.commons_sb3.auth.AuthenticationHandler;
 import eu.europeana.api.commons_sb3.definitions.format.RdfFormat;
 import eu.europeana.api.commons_sb3.error.EuropeanaApiException;
 import eu.europeana.api.commons_sb3.slack.SlackConnection;
+import eu.europeana.api.dataset.generation.deletion.DeletionService;
 import eu.europeana.api.dataset.generation.deletion.impl.FileDeletionService;
 import eu.europeana.api.dataset.generation.format.DataFormatter;
 import eu.europeana.api.dataset.generation.format.impl.TurtleFormatter;
@@ -14,7 +15,9 @@ import eu.europeana.api.dataset.generation.listener.DatasetReportListener;
 import eu.europeana.api.dataset.generation.listener.ScheduledDatasetItemListener;
 import eu.europeana.api.dataset.generation.model.JobParameter;
 import eu.europeana.api.dataset.generation.model.ScheduledDataset;
+import eu.europeana.api.dataset.generation.processor.CheckSumGenerationTasklet;
 import eu.europeana.api.dataset.generation.processor.DatasetDeletionTasklet;
+import eu.europeana.api.dataset.generation.processor.PublishMetadataTasklet;
 import eu.europeana.api.dataset.generation.processor.TaskletSupport;
 import eu.europeana.api.dataset.generation.reader.ConcurrentListItemReader;
 import eu.europeana.api.dataset.generation.reader.ScheduledDatasetDbReaderJdbc;
@@ -210,7 +213,7 @@ public class AppAutoConfig {
     }
 
     @Bean
-    public FileDeletionService getFileDeletionService() {
+    public DeletionService getFileDeletionService() {
         return new FileDeletionService(settings.getDatasetsFolder(), getFormats());
     }
 
@@ -222,6 +225,22 @@ public class AppAutoConfig {
                 getStatusReportCsvPath(),
                 applicationContext.getBean(SearchApiDatasetReader.class),
                 getFileDeletionService()) ;
+    }
+
+    @Bean
+    public CheckSumGenerationTasklet getCheckSumGenerationTasklet() {
+        return new CheckSumGenerationTasklet(
+                settings.getDatasetsFolder(),
+                getFormats(),
+                settings.isCheckSumEnabled());
+    }
+
+    @Bean
+    public PublishMetadataTasklet getPublishMetadataTasklet() {
+        return new PublishMetadataTasklet(
+                settings.getDatasetWorkingDirectory(),
+                settings.getDatasetsFolder(),
+                getFormats());
     }
 
     @Bean(name = SLACK_CONNECTION_BEAN)
@@ -345,11 +364,11 @@ public class AppAutoConfig {
                 LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy_MM_dd"));
         String extension = ".csv";
 
-        File file = new File(settings.getDatasetsFolder() + baseName + extension);
+        File file = new File(settings.getDatasetWorkingDirectory() + baseName + extension);
 
         int counter = 1;
         while (file.exists()) {
-            file = new File(settings.getDatasetsFolder() + baseName + "_" + counter + extension);
+            file = new File(settings.getDatasetWorkingDirectory() + baseName + "_" + counter + extension);
             counter++;
         }
 

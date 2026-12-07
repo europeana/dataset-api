@@ -13,13 +13,10 @@ import jakarta.annotation.Resource;
 import org.springframework.stereotype.Component;
 
 import java.io.File;
-import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 import static eu.europeana.api.dataset.generation.utils.AppConfigConstants.DATA_FORMATS_BEAN;
@@ -76,8 +73,11 @@ public class OaiPmhZipProcessor extends BaseProcessor {
             scheduleDatasetService.updateFailedRecords(dataset, failedRecords); // update failedRecords and hasBeenProcessed
         }
 
-        // 🔥 Atomic swap happens ONLY after all sinks are closed
-        performAtomicSwap(tempFiles, targetFiles);
+        // and if the dataset is harvested successfully, 🔥 Atomic swap happens
+        if (scheduleDatasetService.isDatasetHarvestedSuccessfully(dataset)) {
+            performAtomicSwap(tempFiles, targetFiles);
+            createMd5File(targetFiles);
+        }
 
         return dataset;
     }
@@ -89,7 +89,14 @@ public class OaiPmhZipProcessor extends BaseProcessor {
      * @return the {@link File} object representing the folder
      */
     private File createFolder(RdfFormat rdfFormat) {
-        File folder =  new File(settings.getDatasetsFolder(), getFolderName(rdfFormat));
+        // if the root working directory does not exist, create it
+        File workingDirectory = new File(settings.getDatasetWorkingDirectory());
+        if (!workingDirectory.exists() ) {
+            workingDirectory.mkdirs();
+        }
+
+        // then create folder inside it
+        File folder =  new File(settings.getDatasetWorkingDirectory(), getFolderName(rdfFormat));
 
         if (!folder.exists() ) {
             folder.mkdirs();

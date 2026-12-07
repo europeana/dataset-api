@@ -45,3 +45,6 @@ log.interval=
 
 ## the type of reader dataset api will use. Values are JDBC and LIST. By default LIST is used
 spring.batch.reader=LIST
+
+#Checksum flow is enabled
+checksum.enabled=true
