@@ -6,6 +6,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.PropertySource;
 
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
 /**
  * GeneratorSettings is a Spring configuration class responsible for loading
  * application-specific settings from properties files.
@@ -88,6 +91,9 @@ public class GeneratorSettings {
     @Value("${spring.batch.reader: LIST}")
     private String readerType;
 
+    @Value("${checksum.enabled:false}")
+    private boolean checkSumEnabled;
+
     public String getSearchApiUrl() {
         return searchApiUrl;
     }
@@ -120,12 +126,16 @@ public class GeneratorSettings {
         return datasetsFolder;
     }
 
+    public String getDatasetWorkingDirectory() {
+        return datasetsFolder + "/wrk/";
+    }
+
     public String getSnapshotFile() {
-        return getDatasetsFolder() + snapshotFile;
+        return getDatasetWorkingDirectory() + snapshotFile;
     }
 
     public String getFailedSetsFile() {
-        return getDatasetsFolder() + "failed-sets.txt";
+        return getDatasetWorkingDirectory() + "failed-sets.txt";
     }
 
     /**
@@ -139,7 +149,7 @@ public class GeneratorSettings {
     }
 
     public String getLastHarvestDateFile() {
-        return getDatasetsFolder() + "last-harvest-date.txt";
+        return getDatasetWorkingDirectory() + "last-harvest-date.txt";
     }
 
     public String getSlackWebhook() {
@@ -172,5 +182,9 @@ public class GeneratorSettings {
 
     public ReaderType getReaderType() {
         return ReaderType.valueOf(readerType);
+    }
+
+    public boolean isCheckSumEnabled() {
+        return checkSumEnabled;
     }
 }

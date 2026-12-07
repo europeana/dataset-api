@@ -3,9 +3,7 @@ package eu.europeana.api.dataset.generation.config;
 import eu.europeana.api.dataset.generation.listener.ScheduledDatasetItemListener;
 import eu.europeana.api.dataset.generation.model.ReaderType;
 import eu.europeana.api.dataset.generation.model.ScheduledDataset;
-import eu.europeana.api.dataset.generation.processor.JobCompletionTasklet;
-import eu.europeana.api.dataset.generation.processor.DatasetDeletionTasklet;
-import eu.europeana.api.dataset.generation.processor.OaiPmhZipProcessor;
+import eu.europeana.api.dataset.generation.processor.*;
 import eu.europeana.api.dataset.generation.service.ReaderFactory;
 import jakarta.annotation.Resource;
 
@@ -80,6 +78,8 @@ public class DatasetBatchConfig extends DefaultBatchConfiguration {
         return new JobBuilder(JOB_DOWNLOAD_SCHEDULED_DATASETS, jobRepository)
                 .start(datasetGenerationStep(jobRepository))
                 .next(removeDatasets(jobRepository))
+                .next(publishMetadata(jobRepository))
+                .next(generateCheckSums(jobRepository))
                 .next(updateAndSendReport(jobRepository))
                 .build();
     }
@@ -186,4 +186,38 @@ public class DatasetBatchConfig extends DefaultBatchConfiguration {
     private TaskExecutor getCustomTaskExecutor() {
         return appContext.getBean(DATASET_GENERATION_STEP_EXECUTOR, TaskExecutor.class);
     }
+
+    /**
+     * Configures and returns a Spring Batch {@link Step} for generating checksum files
+     * for generated dataset archives. This step delegates execution to a
+     * {@link CheckSumGenerationTasklet}, which creates MD5 checksum files when checksum
+     * generation is enabled.
+     *
+     * @param jobRepository the {@link JobRepository} instance used to manage step execution
+     *                      state and batch metadata.
+     * @return a configured {@link Step} instance for checksum generation.
+     */
+    @Bean
+    public Step generateCheckSums(JobRepository jobRepository) {
+        return new StepBuilder("generateCheckSums", jobRepository)
+                .tasklet(appContext.getBean(CheckSumGenerationTasklet.class), transactionManager)
+                .build();
+    }
+
+    /**
+     * Configures and returns a Spring Batch {@link Step} for publishing dataset metadata.
+     * This step delegates execution to a {@link PublishMetadataTasklet}, which performs
+     * the metadata publishing operation within the configured transaction manager.
+     *
+     * @param jobRepository the {@link JobRepository} instance used to manage step execution
+     *                      state and batch metadata.
+     * @return a configured {@link Step} instance for publishing metadata.
+     */
+    @Bean
+    public Step publishMetadata(JobRepository jobRepository) {
+        return new StepBuilder("publishMetadata", jobRepository)
+                .tasklet(appContext.getBean(PublishMetadataTasklet.class), transactionManager)
+                .build();
+    }
+
 }
