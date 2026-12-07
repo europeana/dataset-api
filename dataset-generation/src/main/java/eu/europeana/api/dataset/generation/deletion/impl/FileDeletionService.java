@@ -45,7 +45,7 @@ public record FileDeletionService(String storagePath,
             try {
                 delete(directory, datasetsForRemoval);
             } catch (IOException e) {
-                LOG.error("Failed to delete files from " + directory, e);
+                LOG.error("Failed to delete files from {} " , directory, e);
             }
         });
     }

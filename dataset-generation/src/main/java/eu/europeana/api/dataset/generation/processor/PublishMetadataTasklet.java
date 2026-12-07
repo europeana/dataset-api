@@ -25,6 +25,14 @@ public class PublishMetadataTasklet extends TaskletSupport implements Tasklet {
     private final String liveDirectory;
     private final Map<RdfFormat, DataFormatter> formats;
 
+    /**
+     * Creates a tasklet for publishing generated metadata archives from a working directory
+     * to a live directory using the configured RDF formatters.
+     *
+     * @param workingDirectory the directory containing generated metadata files prepared for publishing
+     * @param liveDirectory the directory where published metadata files are made available
+     * @param formats the mapping of RDF formats to data formatters used when producing metadata output
+     */
     public PublishMetadataTasklet(String workingDirectory, String liveDirectory, Map<RdfFormat, DataFormatter> formats) {
         this.workingDirectory = workingDirectory;
         this.liveDirectory = liveDirectory;

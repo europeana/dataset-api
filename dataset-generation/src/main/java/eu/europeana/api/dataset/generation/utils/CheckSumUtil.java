@@ -47,7 +47,7 @@ public class CheckSumUtil {
         return checksumFile;
     }
 
-    /*
+    /**
      * Calculates the MD5 checksum of a file.
      *
      * @param file the file for which to calculate the MD5 checksum

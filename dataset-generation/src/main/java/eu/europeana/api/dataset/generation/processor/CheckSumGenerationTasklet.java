@@ -15,12 +15,27 @@ import java.nio.file.Paths;
 import java.util.Map;
 import java.util.stream.Stream;
 
+/**
+ * Spring Batch tasklet that generates MD5 checksum files for ZIP files produced
+ * for configured RDF output formats.
+ *
+ * @author Srishti Singh
+ * @since 2026-12-04
+ */
 public class CheckSumGenerationTasklet extends TaskletSupport implements Tasklet {
 
     private final String storagePath;
     private final Map<RdfFormat, DataFormatter> formats;
     private final boolean checkSumEnabled;
 
+    /**
+     * Creates a tasklet for generating MD5 checksum files for ZIP files in the
+     * configured storage location and RDF output format directories.
+     *
+     * @param storagePath the base storage path containing output directories for the configured RDF formats
+     * @param formats the RDF formats and their associated data formatters used to determine which format directories are processed
+     * @param checkSumEnabled whether checksum generation is enabled for this tasklet
+     */
     public CheckSumGenerationTasklet(String storagePath, Map<RdfFormat, DataFormatter> formats, boolean checkSumEnabled) {
         this.storagePath = storagePath;
         this.formats = formats;
@@ -52,6 +67,14 @@ public class CheckSumGenerationTasklet extends TaskletSupport implements Tasklet
         return RepeatStatus.FINISHED;
     }
 
+    /**
+     * Generates MD5 checksum files for all regular ZIP files in the specified directory.
+     * Only files whose names end with ".zip" are processed. Checksum generation failures
+     * for individual files are logged and do not stop processing of the remaining files.
+     *
+     * @param directory the directory containing ZIP files for which MD5 checksum files should be generated
+     * @throws IOException if the directory cannot be listed
+     */
     public void generateChecksums(Path directory) throws IOException {
         try (Stream<Path> files = Files.list(directory)) {
             files.filter(Files::isRegularFile)

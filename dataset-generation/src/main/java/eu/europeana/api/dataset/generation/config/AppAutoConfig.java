@@ -172,6 +172,7 @@ public class AppAutoConfig {
      * @param dataSource the {@link DataSource} to use for database connections.
      * @param currentStartTime the current start time for the job, injected from job parameters.
      * @return a configured {@link JdbcPagingItemReader} for reading {@link ScheduledDataset} records.
+     * @throws EuropeanaApiException if an error occurs while creating the reader.
      */
     @StepScope
     @Bean(name = JDBC_SCHEDULED_DATASET_READER)
@@ -295,7 +296,7 @@ public class AppAutoConfig {
                 settings.isForceHarvest(),
                 TaskletSupport.getLastHarvestDate(settings.getLastHarvestDateFile()),
                 settings.getSnapshotFile(),
-                settings.getDatasetsFolder());
+                settings.getDatasetWorkingDirectory());
     }
 
     /**

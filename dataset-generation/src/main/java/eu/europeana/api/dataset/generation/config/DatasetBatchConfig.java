@@ -187,6 +187,16 @@ public class DatasetBatchConfig extends DefaultBatchConfiguration {
         return appContext.getBean(DATASET_GENERATION_STEP_EXECUTOR, TaskExecutor.class);
     }
 
+    /**
+     * Configures and returns a Spring Batch {@link Step} for generating checksum files
+     * for generated dataset archives. This step delegates execution to a
+     * {@link CheckSumGenerationTasklet}, which creates MD5 checksum files when checksum
+     * generation is enabled.
+     *
+     * @param jobRepository the {@link JobRepository} instance used to manage step execution
+     *                      state and batch metadata.
+     * @return a configured {@link Step} instance for checksum generation.
+     */
     @Bean
     public Step generateCheckSums(JobRepository jobRepository) {
         return new StepBuilder("generateCheckSums", jobRepository)
@@ -194,6 +204,15 @@ public class DatasetBatchConfig extends DefaultBatchConfiguration {
                 .build();
     }
 
+    /**
+     * Configures and returns a Spring Batch {@link Step} for publishing dataset metadata.
+     * This step delegates execution to a {@link PublishMetadataTasklet}, which performs
+     * the metadata publishing operation within the configured transaction manager.
+     *
+     * @param jobRepository the {@link JobRepository} instance used to manage step execution
+     *                      state and batch metadata.
+     * @return a configured {@link Step} instance for publishing metadata.
+     */
     @Bean
     public Step publishMetadata(JobRepository jobRepository) {
         return new StepBuilder("publishMetadata", jobRepository)

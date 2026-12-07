@@ -50,7 +50,7 @@ public class JobCompletionTasklet extends TaskletSupport implements Tasklet {
 
     public static final String HARVEST_DATE_FORMAT = "yyyy-MM-dd'T'HH:mm:ss'Z'";
 
-    private ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Resource
     SlackConnection slackConnection;
