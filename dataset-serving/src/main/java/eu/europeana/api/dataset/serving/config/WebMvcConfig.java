@@ -1,4 +1,4 @@
-package eu.europeana.api.config;
+package eu.europeana.api.dataset.serving.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;

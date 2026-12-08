@@ -47,7 +47,10 @@
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>
 
         <!-- Other api versions-->
-        <api-commons-sb3.version>0.1.7-SNAPSHOT</api-commons-sb3.version>
+        <api-commons-sb3.version>0.1.8-SNAPSHOT</api-commons-sb3.version>
+        <apache.commons.io.version>2.21.0</apache.commons.io.version>
+        <surefire.version>3.0.0-M5</surefire.version>
+        <junit.version>5.14.5</junit.version>
     </properties>
 
     <dependencyManagement>
