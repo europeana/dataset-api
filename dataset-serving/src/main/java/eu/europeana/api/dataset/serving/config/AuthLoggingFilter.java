@@ -45,8 +45,7 @@ public class AuthLoggingFilter extends OncePerRequestFilter {
                                     @Nonnull FilterChain filterChain) throws ServletException, IOException {
         String clientKey = null;
         try {
-
-            // first check Authorization header
+            // 1. Process Authorization header
             String authHeader = request.getHeader(AUTHORIZATION_HEADER);
             if (StringUtils.isNotEmpty(authHeader)) {
                 String[] authHeaderParts = authHeader.split(" ", 2);
@@ -54,18 +53,20 @@ public class AuthLoggingFilter extends OncePerRequestFilter {
                     String tokenType = authHeaderParts[0];
                     String tokenData = authHeaderParts[1];
                     clientKey = parseAuthHeader(tokenType, tokenData, request);
+                } else {
+                    LOG.trace("No proper authorization header {}", authHeader);
                 }
             }
-            // second check X-Api-Key header
+            // 2. Check X-Api-Key header
             if (clientKey == null) {
                 clientKey = request.getHeader(X_API_KEY_HEADER);
             }
-            // third check wskey parameter
+            // 3. Check wskey parameter
             if (clientKey == null) {
                 clientKey = request.getParameter(WSKEY_PARAMETER);
             }
 
-            if (clientKey == null) {
+            if (clientKey != null) {
                 request.setAttribute(REQUEST_ATTR_CLIENT_KEY, clientKey);
             }
             filterChain.doFilter(request, response);
@@ -102,6 +103,8 @@ public class AuthLoggingFilter extends OncePerRequestFilter {
             }
         } else if (AUTH_HDR_APIKEY.equalsIgnoreCase(tokenType)) {
             clientKey = tokenData.trim();
+        } else {
+            LOG.trace("Unknown authorization header type: {}", tokenType);
         }
 
         return clientKey;
