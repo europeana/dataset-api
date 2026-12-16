@@ -25,8 +25,12 @@ public class AuthLoggingFilter extends OncePerRequestFilter {
     public static final String REQUEST_ATTR_CLIENT_ID = "jwt.clientId";
     public static final String REQUEST_ATTR_USER_ID = "jwt.userId";
     public static final String REQUEST_ATTR_SESSION_ID = "jwt.sessionId";
+    public static final String REQUEST_ATTR_ORIG_CLIENT_IP = "orig.client.ip";
 
     private static final Logger LOG = LogManager.getLogger(AuthLoggingFilter.class);
+
+    private static final String X_FORWARDED_HEADER = "X-Forwarded-For";
+    private static final String CF_CONNECTING_HEADER = "CF-Connecting-IP";
 
     private static final String AUTHORIZATION_HEADER = "Authorization";
     private static final String X_API_KEY_HEADER = "X-Api-Key";
@@ -45,7 +49,17 @@ public class AuthLoggingFilter extends OncePerRequestFilter {
                                     @Nonnull FilterChain filterChain) throws ServletException, IOException {
         String clientKey = null;
         try {
-            // 1. Process Authorization header
+            // 1. Process IP info
+            String origClientIp = request.getHeader(CF_CONNECTING_HEADER);
+            if (StringUtils.isBlank(origClientIp)) {
+                origClientIp = request.getHeader(X_FORWARDED_HEADER);
+            }
+            if (StringUtils.isBlank(origClientIp)) {
+                origClientIp = request.getRemoteAddr();
+            }
+            request.setAttribute(REQUEST_ATTR_ORIG_CLIENT_IP, origClientIp);
+
+            // 2. Process Authorization header
             String authHeader = request.getHeader(AUTHORIZATION_HEADER);
             if (StringUtils.isNotEmpty(authHeader)) {
                 String[] authHeaderParts = authHeader.split(" ", 2);
@@ -57,11 +71,11 @@ public class AuthLoggingFilter extends OncePerRequestFilter {
                     LOG.trace("No proper authorization header {}", authHeader);
                 }
             }
-            // 2. Check X-Api-Key header
+            // 3. Check X-Api-Key header
             if (clientKey == null) {
                 clientKey = request.getHeader(X_API_KEY_HEADER);
             }
-            // 3. Check wskey parameter
+            // 4. Check wskey parameter
             if (clientKey == null) {
                 clientKey = request.getParameter(WSKEY_PARAMETER);
             }

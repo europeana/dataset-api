@@ -20,6 +20,8 @@
         <spring.boot.mainclass>eu.europeana.api.dataset.serving.DatasetServingApplication</spring.boot.mainclass>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
+        <!-- Define log4j version so the Spring Boot log4j version and the Apache JSONLayout version are the same -->
+        <log4j2.version>2.26.1</log4j2.version>
     </properties>
 
     <dependencyManagement>
@@ -49,6 +51,12 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-log4j2</artifactId>
+        </dependency>
+        <!-- Needed to generate application logs in json format -->
+        <!-- Source: https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-layout-template-json -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-layout-template-json</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
