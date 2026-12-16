@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+        <Console name="ConsoleJSONAppender" target="SYSTEM_OUT">
+            <!-- Enable this pattern for plain text output (no json) with color encoding -->
+<!--            <PatternLayout pattern="%d{HH:mm:ss.SSS} %highlight{%-5.5level} %clr{[%-20.20t]}{magenta} %clr{%-40.40C{1.}:%-4L}{cyan} %m%n" />            -->
+            <JsonTemplateLayout eventTemplateUri="classpath:EcsLayout.json" />
+        </Console>
+    </Appenders>
+    <Loggers>
+        <Root level="INFO">
+            <AppenderRef ref="ConsoleJSONAppender"/>
+        </Root>
+        <Logger name="org.apache.http" level="INFO"/>
+        <Logger name="eu.europeana.api.dataset.serving" level="INFO"/>
+    </Loggers>
+
+</Configuration>

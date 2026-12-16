@@ -13,18 +13,18 @@
         <version>3.0-SNAPSHOT</version>
     </parent>
 
-    <repositories>
-        <repository>
-            <id>libs-release-local</id>
-            <name>europeana-releases</name>
-            <url>https://artifactory-prod.eanadev.org/artifactory/libs-release</url>
-        </repository>
-        <repository>
-            <id>libs-snapshots-local</id>
-            <name>europeana-snapshots</name>
-            <url>https://artifactory-prod.eanadev.org/artifactory/libs-snapshot</url>
-        </repository>
-    </repositories>
+<!--    <repositories>-->
+<!--        <repository>-->
+<!--            <id>libs-release-local</id>-->
+<!--            <name>europeana-releases</name>-->
+<!--            <url>https://artifactory-prod.eanadev.org/artifactory/libs-release</url>-->
+<!--        </repository>-->
+<!--        <repository>-->
+<!--            <id>libs-snapshots-local</id>-->
+<!--            <name>europeana-snapshots</name>-->
+<!--            <url>https://artifactory-prod.eanadev.org/artifactory/libs-snapshot</url>-->
+<!--        </repository>-->
+<!--    </repositories>-->
 
     <groupId>eu.europeana.api</groupId>
     <artifactId>dataset-api</artifactId>
@@ -39,8 +39,8 @@
         <maven.compiler.release>${java.version}</maven.compiler.release>
         <maven.compiler.plugin.version>3.10.1</maven.compiler.plugin.version>
 
-        <spring-boot.version>3.5.10</spring-boot.version>
-        <spring-framework.version>6.2.15</spring-framework.version>
+        <spring-boot.version>3.5.16</spring-boot.version>
+<!--        <spring-framework.version>6.2.19</spring-framework.version>-->
 
         <!--  Sonar cloud properties -->
         <sonar.organization>europeana</sonar.organization>

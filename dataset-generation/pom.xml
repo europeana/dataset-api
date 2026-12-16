@@ -76,7 +76,7 @@
 
     <build>
         <!--this removes the version number from the deployed archive-->
-        <finalName>${artifactId}</finalName>
+        <finalName>dataset-generation</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
