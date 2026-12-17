@@ -51,10 +51,10 @@ public class AuthLoggingFilter extends OncePerRequestFilter {
         try {
             // 1. Process IP info
             String origClientIp = request.getHeader(CF_CONNECTING_HEADER);
-            if (StringUtils.isBlank(origClientIp)) {
+            if (StringUtils.isBlank(origClientIp) || "-".equals(origClientIp)) {
                 origClientIp = request.getHeader(X_FORWARDED_HEADER);
             }
-            if (StringUtils.isBlank(origClientIp)) {
+            if (StringUtils.isBlank(origClientIp) || "-".equals(origClientIp)) {
                 origClientIp = request.getRemoteAddr();
             }
             request.setAttribute(REQUEST_ATTR_ORIG_CLIENT_IP, origClientIp);
