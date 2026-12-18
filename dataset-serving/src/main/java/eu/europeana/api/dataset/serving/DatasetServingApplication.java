@@ -1,4 +1,4 @@
-package eu.europeana.api;
+package eu.europeana.api.dataset.serving;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

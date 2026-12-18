@@ -39,15 +39,17 @@
         <maven.compiler.release>${java.version}</maven.compiler.release>
         <maven.compiler.plugin.version>3.10.1</maven.compiler.plugin.version>
 
-        <spring-boot.version>3.5.10</spring-boot.version>
-        <spring-framework.version>6.2.15</spring-framework.version>
+        <spring-boot.version>3.5.16</spring-boot.version>
 
         <!--  Sonar cloud properties -->
         <sonar.organization>europeana</sonar.organization>
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>
 
         <!-- Other api versions-->
-        <api-commons-sb3.version>0.1.7-SNAPSHOT</api-commons-sb3.version>
+        <api-commons-sb3.version>0.1.8-SNAPSHOT</api-commons-sb3.version>
+        <apache.commons.io.version>2.21.0</apache.commons.io.version>
+        <surefire.version>3.0.0-M5</surefire.version>
+        <junit.version>5.14.5</junit.version>
     </properties>
 
     <dependencyManagement>
